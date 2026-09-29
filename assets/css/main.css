@@ -2042,6 +2042,8 @@ section,
 .experience {
   position: relative;
   overflow: hidden;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--background-color), #09131f 5%), var(--background-color));
 }
 
 .experience::before {
@@ -2056,6 +2058,20 @@ section,
   z-index: 0;
 }
 
+.experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent-color), transparent 94%) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-color), transparent 94%) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  pointer-events: none;
+  opacity: 0.45;
+  z-index: 0;
+}
+
 .experience .container {
   position: relative;
   z-index: 1;
@@ -2063,11 +2079,12 @@ section,
 
 .experience-orbit {
   position: relative;
-  max-width: 980px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 0;
+  padding: 1rem 0 2rem;
 }
 
 .experience-orbit::before {
@@ -2081,18 +2098,20 @@ section,
   background: linear-gradient(
     to bottom,
     transparent,
-    color-mix(in srgb, var(--accent-color), transparent 35%),
-    color-mix(in srgb, var(--accent-color), transparent 35%),
+    color-mix(in srgb, var(--accent-color), transparent 15%),
+    color-mix(in srgb, var(--accent-color), transparent 15%),
     transparent
   );
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .orbit-node {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 56px 1fr;
   align-items: start;
   gap: 1rem;
-  padding: 1.25rem 0;
+  padding: 1.5rem 0;
 }
 
 .orbit-node:nth-child(odd) .orbit-year {
@@ -2133,11 +2152,14 @@ section,
 .orbit-year-range {
   display: block;
   font-family: var(--heading-font);
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--heading-color), transparent 8%);
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent-color), transparent 35%);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--accent-color), transparent 88%);
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease, transform 0.3s ease;
 }
 
 .orbit-year-sub {
@@ -2180,19 +2202,52 @@ section,
   transform: scale(1.15);
 }
 
+.orbit-node:hover .orbit-year-range,
+.orbit-node.is-current .orbit-year-range {
+  color: color-mix(in srgb, var(--accent-color), transparent 8%);
+  -webkit-text-stroke-color: transparent;
+  transform: translateY(-3px);
+}
+
 .orbit-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 86%);
-  border-radius: 22px;
-  padding: 1.4rem 1.5rem 1.35rem;
-  box-shadow: 0 12px 36px rgba(5, 13, 24, 0.05);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 78%);
+  border-radius: 8px 24px 24px 8px;
+  padding: 1.6rem 1.7rem 1.55rem;
+  box-shadow: 0 18px 44px rgba(5, 13, 24, 0.08);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.orbit-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--accent-color), color-mix(in srgb, var(--accent-color), #fff 35%));
+  transform: scaleY(0.35);
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.orbit-node:nth-child(even) .orbit-card {
+  border-radius: 24px 8px 8px 24px;
+}
+
+.orbit-node:nth-child(even) .orbit-card::before {
+  inset: 0 0 0 auto;
 }
 
 .orbit-node:hover .orbit-card {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent-color), transparent 60%);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--accent-color), transparent 84%);
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 35%);
+  box-shadow: 0 24px 52px color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+.orbit-node:hover .orbit-card::before,
+.orbit-node.is-current .orbit-card::before {
+  transform: scaleY(1);
 }
 
 .orbit-card-top {
@@ -2215,7 +2270,7 @@ section,
 
 .orbit-card h3 {
   margin: 0 0 0.35rem;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--heading-color);
 }
@@ -2237,7 +2292,7 @@ section,
 .orbit-points li {
   position: relative;
   padding-left: 1rem;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.55;
   color: color-mix(in srgb, var(--default-color), transparent 12%);
 }
@@ -2251,6 +2306,7 @@ section,
   height: 6px;
   border-radius: 50%;
   background: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 86%);
 }
 
 /*--------------------------------------------------------------
@@ -2461,6 +2517,10 @@ section,
 
   .orbit-card {
     padding: 1.15rem;
+    border-radius: 18px;
+  }
+
+  .orbit-node:nth-child(even) .orbit-card {
     border-radius: 18px;
   }
 
