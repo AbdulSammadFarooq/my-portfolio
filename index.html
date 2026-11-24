@@ -3,1099 +3,786 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Abdul Sammad - Portfolio</title>
+    <title>Abdul Sammad — Full-Stack, AI & Web3 Engineer</title>
     <meta
       name="description"
       content="Full Stack, AI, Agentic AI, and Web3 Engineer - MERN, Node.js, React, LLMs, AI agents, RAG, and blockchain. Portfolio of Abdul Sammad showcasing skills and projects."
     />
-    <meta name="theme-color" content="#1bb566" />
+    <meta name="theme-color" content="#07070d" />
     <meta
       name="keywords"
       content="Full Stack Developer, AI Engineer, Agentic AI, AI Agents, Web3, React, Node.js, LLM, RAG, Abdul Sammad Portfolio"
     />
 
-    <!-- Favicons -->
-
-    <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <!-- FontAwesome CDN -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-
-    <!-- Vendor CSS Files -->
-    <link
-      href="assets/vendor/bootstrap/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
-
-    <!-- Main CSS File -->
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" rel="stylesheet" />
     <link href="assets/css/main.css" rel="stylesheet" />
+
+    <link rel="preload" as="image" href="assets/img/react-js.webp" type="image/webp" fetchpriority="high" />
+    <script>document.documentElement.classList.add("js");</script>
   </head>
 
-  <body class="index-page">
-    <header id="header" class="header dark-background d-flex flex-column">
-      <i class="header-toggle d-xl-none bi bi-list"></i>
-
-      <div class="profile-img">
-        <img
-          src="assets/img/react-js.png"
-          alt=""
-          class="img-fluid rounded-circle"
-          decoding="async"
-        />
+  <body>
+    <!-- Intro loader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-name">Abdul Sammad</span>
+        <span class="preloader-count"><span data-preloader-count>0</span>%</span>
       </div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
 
-      <a
-        href="index.html"
-        class="logo d-flex align-items-center justify-content-center"
-      >
-        <h1 class="sitename">Abdul Sammad</h1>
-      </a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-      <div class="social-links text-center">
-        <a
-          href="https://github.com/AbdulSammadFarooq"
-          target="_blank"
-          class="github"
-          ><i class="bi bi-github"></i
-        ></a>
-        <a
-          href="https://www.linkedin.com/in/abdul-sammad-farooq/"
-          target="_blank"
-          class="linkedin"
-          ><i class="bi bi-linkedin"></i
-        ></a>
+    <!-- Header -->
+    <header id="header" class="site-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand" aria-label="Abdul Sammad — home">
+          <span class="brand-mark">AS</span>
+          <span class="brand-name">Abdul Sammad</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu" aria-label="Primary">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <ul>
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#skills">Stack</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27d%20like%20to%20connect%20with%20you."
+            class="btn btn-glow btn-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+          >
+            <span>Let’s talk</span>
+          </a>
+          <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu">
+            <span></span><span></span>
+          </button>
+        </div>
       </div>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li>
-            <a href="#hero" class="active"
-              ><i class="bi bi-house navicon"></i>Home</a
-            >
-          </li>
-          <li>
-            <a href="#experience"
-              ><i class="bi bi-briefcase navicon"></i> Experience</a
-            >
-          </li>
-          <li>
-            <a href="#portfolio"
-              ><i class="bi bi-images navicon"></i> Portfolio</a
-            >
-          </li>
-          <li>
-            <a href="#certificates"
-              ><i class="bi-award navicon"></i> Certificates</a
-            >
-          </li>
-        </ul>
-      </nav>
     </header>
 
-    <main class="main">
-      <!-- Hero Section -->
-      <section id="hero" class="hero section dark-background">
-        <div class="hero-background">
-          <img
-            src="assets/img/react-js.png"
-            alt="Hero Background"
-            data-aos="fade-in"
-            class="hero-image"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div class="hero-overlay"></div>
-          <div class="hero-particles"></div>
+    <main>
+      <!-- ============ HERO ============ -->
+      <section id="hero" class="hero">
+        <canvas class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="aurora" aria-hidden="true">
+          <span class="blob blob-1"></span>
+          <span class="blob blob-2"></span>
+          <span class="blob blob-3"></span>
         </div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
 
-        <div class="container hero-content">
-          <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
-            <div class="hero-greeting">
-              <span class="greeting-icon"><i class="bi bi-hand-thumbs-up"></i></span>
-              <span>Hello, I'm</span>
-            </div>
-            <h1 class="hero-name">
-              <span class="name-highlight">Abdul</span> Sammad
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow intro" style="--i: 0">
+              <span class="pulse-dot"></span>
+              Full-Stack · AI · Web3<span class="eyebrow-loc">&nbsp;—&nbsp; Islamabad, Pakistan</span>
+            </p>
+
+            <h1 class="hero-title">
+              <span class="hero-line"><span class="hero-word" data-chars>Abdul</span></span>
+              <span class="hero-line"><span class="hero-word hero-slide gradient-text">Sammad</span></span>
             </h1>
-            <div class="hero-role">
-              <span class="role-prefix">I'm a</span>
+
+            <p class="hero-role intro" style="--i: 3">
+              <span class="mono">&gt;</span>
               <span
                 class="typed"
-                data-typed-items="Full Stack Developer, MERN Stack Specialist, Software Engineer, AI Engineer, Agentic AI Engineer, AI Agents Developer, Web3 Developer"
-                >Web3 Developer</span
-              >
-              <span
-                class="typed-cursor typed-cursor--blink"
-                aria-hidden="true"
-              ></span>
-            </div>
-            <p class="hero-description">
-              Full-Stack JavaScript, AI, and Web3 Engineer specializing in React, Node.js, TypeScript, Generative AI, Agentic AI, AI agents, LLMs, and Retrieval-Augmented Generation (RAG) systems. I build scalable web applications, intelligent automations, and context-aware digital experiences.
+                data-typed-items="Full-Stack Engineer|AI Engineer|Agentic AI Engineer|MERN Developer|Web3 Developer"
+              >Full-Stack Engineer</span><span class="caret" aria-hidden="true"></span>
             </p>
-            <div class="hero-buttons">
-              <a href="#portfolio" class="btn-primary">
-                <span>View My Work</span>
+
+            <p class="hero-description intro" style="--i: 4">
+              I build scalable web apps, intelligent automations, and context-aware
+              experiences with <strong>React</strong>, <strong>Node.js</strong>,
+              <strong>TypeScript</strong>, <strong>LLMs</strong>, and <strong>RAG</strong> systems.
+            </p>
+
+            <div class="hero-buttons intro" style="--i: 5">
+              <a href="#experience" class="btn btn-glow" data-magnetic>
+                <span>View Experience</span>
+                <i class="bi bi-arrow-down-right"></i>
+              </a>
+              <a href="#portfolio" class="btn btn-ghost" data-magnetic>
+                <span>See Case Studies</span>
                 <i class="bi bi-arrow-right"></i>
               </a>
-              <a href="react_node.pdf" download class="btn-secondary">
-                <i class="bi bi-download"></i>
-                <span>Download Resume</span>
+            </div>
+
+            <div class="hero-socials intro" style="--i: 6">
+              <a href="https://github.com/AbdulSammadFarooq" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-magnetic>
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/abdul-sammad-farooq/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnetic>
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="https://wa.me/923485105730" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-magnetic>
+                <i class="bi bi-whatsapp"></i>
               </a>
             </div>
           </div>
-        </div>
-      </section>
-      <!-- /Hero Section -->
 
-      <!-- Skills Section -->
-      <section id="skills" class="skills section light-background section-animate" data-aos="fade-up">
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Skills</h2>
-          <p>
-            Technologies and tools I use to build modern, scalable products —
-            from frontends and APIs to databases and Web3.
-          </p>
-        </div>
+          <div class="hero-visual intro" style="--i: 2">
+            <div class="portrait-wrap" data-parallax>
+              <div class="portrait-ring" aria-hidden="true"></div>
+              <div class="portrait">
+                <picture>
+                  <source srcset="assets/img/react-js.webp" type="image/webp" />
+                  <img
+                    src="assets/img/react-js.jpg"
+                    alt="Portrait of Abdul Sammad"
+                    width="1254"
+                    height="1254"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
 
-        <div class="skills-marquee" aria-label="Technology stack">
-          <div class="marquee-track" data-direction="left">
-            <div class="marquee-content">
-              <ul class="marquee-group">
-                <li class="skill-chip" data-tech="javascript">
-                  <span class="skill-chip-icon"><i class="devicon-javascript-plain"></i></span>
-                  <span class="skill-chip-name">JavaScript</span>
-                </li>
-                <li class="skill-chip" data-tech="ai">
-                  <span class="skill-chip-icon"><i class="fa-solid fa-brain"></i></span>
-                  <span class="skill-chip-name">Generative AI</span>
-                </li>
-                <li class="skill-chip" data-tech="llm">
-                  <span class="skill-chip-icon"><i class="fa-solid fa-wand-sparkles"></i></span>
-                  <span class="skill-chip-name">LLMs</span>
-                </li>
-                <li class="skill-chip" data-tech="rag">
-                  <span class="skill-chip-icon"><i class="fa-solid fa-diagram-project"></i></span>
-                  <span class="skill-chip-name">RAG</span>
-                </li>
-                <li class="skill-chip" data-tech="typescript">
-                  <span class="skill-chip-icon"><i class="devicon-typescript-plain"></i></span>
-                  <span class="skill-chip-name">TypeScript</span>
-                </li>
-                <li class="skill-chip" data-tech="react">
-                  <span class="skill-chip-icon"><i class="devicon-react-original"></i></span>
-                  <span class="skill-chip-name">React</span>
-                </li>
-                <!-- <li class="skill-chip" data-tech="nextjs">
-                  <span class="skill-chip-icon"><i class="devicon-nextjs-plain"></i></span>
-                  <span class="skill-chip-name">Next.js</span>
-                </li> -->
-                <li class="skill-chip" data-tech="nodejs">
-                  <span class="skill-chip-icon"><i class="devicon-nodejs-plain"></i></span>
-                  <span class="skill-chip-name">Node.js</span>
-                </li>
-                <li class="skill-chip" data-tech="nestjs">
-                  <span class="skill-chip-icon"><i class="devicon-nestjs-plain"></i></span>
-                  <span class="skill-chip-name">NestJS</span>
-                </li>
-                <li class="skill-chip" data-tech="express">
-                  <span class="skill-chip-icon"><i class="devicon-express-original"></i></span>
-                  <span class="skill-chip-name">Express</span>
-                </li>
-              </ul>
+              <!-- Inner orbit: clockwise -->
+              <div class="orbit orbit-inner" aria-hidden="true">
+                <span class="orbit-item" style="--n: 0; --ic: #61dafb"><span><i class="devicon-react-original"></i></span></span>
+                <span class="orbit-item" style="--n: 1; --ic: #83cd29"><span><i class="devicon-nodejs-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 2; --ic: #c6f432"><span><i class="bi bi-stars"></i></span></span>
+                <span class="orbit-item" style="--n: 3; --ic: #3178c6"><span><i class="devicon-typescript-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 4; --ic: #4faa41"><span><i class="devicon-mongodb-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 5; --ic: #f472b6"><span><i class="bi bi-hexagon"></i></span></span>
+                <span class="orbit-item" style="--n: 6; --ic: #f7df1e"><span><i class="devicon-javascript-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 7; --ic: #22d3ee"><span><i class="bi bi-robot"></i></span></span>
+              </div>
+
+              <!-- Outer orbit: counter-clockwise -->
+              <div class="orbit orbit-outer" aria-hidden="true">
+                <span class="orbit-item" style="--n: 0; --ic: #e0234e"><span><i class="devicon-nestjs-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 1; --ic: #ffffff"><span><i class="devicon-express-original"></i></span></span>
+                <span class="orbit-item" style="--n: 2; --ic: #00a2e0"><span><i class="devicon-mysql-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 3; --ic: #ffca28"><span><i class="devicon-firebase-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 4; --ic: #38bdf8"><span><i class="devicon-tailwindcss-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 5; --ic: #a78bfa"><span><i class="devicon-redux-original"></i></span></span>
+                <span class="orbit-item" style="--n: 6; --ic: #f05032"><span><i class="devicon-git-plain"></i></span></span>
+                <span class="orbit-item" style="--n: 7; --ic: #c6f432"><span><i class="bi bi-diagram-3"></i></span></span>
+              </div>
+
+              <div class="float-card float-card-a">
+                <i class="bi bi-cpu"></i>
+                <div>
+                  <strong>LLMs · RAG · Agents</strong>
+                  <small>AI workflows</small>
+                </div>
+              </div>
+              <div class="float-card float-card-b">
+                <span class="live-dot"></span>
+                <div>
+                  <strong>Shipping since 2021</strong>
+                  <small>Full-stack products</small>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="marquee-track" data-direction="right">
-            <div class="marquee-content">
-              <ul class="marquee-group">
-                <li class="skill-chip" data-tech="mongodb">
-                  <span class="skill-chip-icon"><i class="devicon-mongodb-plain"></i></span>
-                  <span class="skill-chip-name">MongoDB</span>
-                </li>
-                <li class="skill-chip" data-tech="mysql">
-                  <span class="skill-chip-icon"><i class="devicon-mysql-plain"></i></span>
-                  <span class="skill-chip-name">MySQL</span>
-                </li>
-                <li class="skill-chip" data-tech="firebase">
-                  <span class="skill-chip-icon"><i class="devicon-firebase-plain"></i></span>
-                  <span class="skill-chip-name">Firebase</span>
-                </li>
-                <li class="skill-chip" data-tech="tailwind">
-                  <span class="skill-chip-icon"><i class="devicon-tailwindcss-plain"></i></span>
-                  <span class="skill-chip-name">Tailwind</span>
-                </li>
-                <li class="skill-chip" data-tech="jest">
-                  <span class="skill-chip-icon"><i class="devicon-jest-plain"></i></span>
-                  <span class="skill-chip-name">Jest</span>
-                </li>
-                <li class="skill-chip" data-tech="git">
-                  <span class="skill-chip-icon"><i class="devicon-git-plain"></i></span>
-                  <span class="skill-chip-name">Git</span>
-                </li>
-                <li class="skill-chip" data-tech="web3">
-                  <span class="skill-chip-icon"><i class="fab fa-ethereum"></i></span>
-                  <span class="skill-chip-name">Web3</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- /Skills Section -->
-
-      <!-- Experience Section -->
-      <section id="experience" class="experience section light-background section-animate" data-aos="fade-up">
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Experience</h2>
-          <p>Roles, systems, and products I’ve shaped along the way.</p>
         </div>
 
         <div class="container">
-          <div class="experience-orbit" aria-label="Professional experience timeline">
-            <article class="orbit-node is-current" data-aos="fade-up" data-aos-delay="80">
-              <div class="orbit-year">
-                <span class="orbit-year-range">2025</span>
-                <span class="orbit-year-sub">Present</span>
+          <ul class="hero-stats intro" style="--i: 7">
+            <li>
+              <span class="stat-num"><span data-count="5">0</span>+</span>
+              <span class="stat-label">Years building</span>
+            </li>
+            <li>
+              <span class="stat-num"><span data-count="9">0</span></span>
+              <span class="stat-label">Case studies</span>
+            </li>
+            <li>
+              <span class="stat-num"><span data-count="20">0</span>+</span>
+              <span class="stat-label">Technologies</span>
+            </li>
+            <li>
+              <span class="stat-num"><span data-count="6">0</span></span>
+              <span class="stat-label">Certifications</span>
+            </li>
+          </ul>
+        </div>
+
+        <a href="#skills" class="scroll-cue" aria-label="Scroll to skills">
+          <span class="scroll-cue-mouse"><span></span></span>
+        </a>
+      </section>
+
+      <!-- ============ KINETIC MARQUEE ============ -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-row">
+          <div class="marquee-track">
+            <span>React</span><i>✦</i><span class="outline">Node.js</span><i>✦</i><span>LLMs</span><i>✦</i><span class="outline">RAG</span><i>✦</i><span>TypeScript</span><i>✦</i><span class="outline">Web3</span><i>✦</i><span>AI Agents</span><i>✦</i><span class="outline">MongoDB</span><i>✦</i>
+          </div>
+        </div>
+        <div class="marquee-row reverse">
+          <div class="marquee-track">
+            <span class="outline">NestJS</span><i>✦</i><span>Express</span><i>✦</i><span class="outline">Socket.io</span><i>✦</i><span>Tailwind</span><i>✦</i><span class="outline">MySQL</span><i>✦</i><span>Firebase</span><i>✦</i><span class="outline">Smart Contracts</span><i>✦</i><span>Redux</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ STACK ============ -->
+      <section id="skills" class="section">
+        <div class="container">
+          <header class="sec-head">
+            <span class="sec-index" data-reveal>01 — Stack</span>
+            <h2 data-split>The toolkit behind the products</h2>
+            <p data-reveal>
+              Technologies I use to ship modern products — from frontends and APIs
+              to databases, AI, and Web3.
+            </p>
+          </header>
+
+          <div class="bento">
+            <article class="bento-card bento-ai" data-reveal data-spotlight style="--d: 0">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-cpu"></i></span>
+                <h3>AI &amp; Agents</h3>
               </div>
-              <div class="orbit-rail" aria-hidden="true">
-                <span class="orbit-dot"></span>
+              <p>Conversational workflows and automations powered by LLMs, agents, and retrieval-augmented generation.</p>
+              <ul class="chips">
+                <li><i class="bi bi-stars"></i>Generative AI</li>
+                <li><i class="bi bi-chat-square-text"></i>LLMs</li>
+                <li><i class="bi bi-diagram-3"></i>RAG</li>
+                <li><i class="bi bi-robot"></i>AI Agents</li>
+                <li><i class="bi bi-lightning-charge"></i>OpenAI</li>
+              </ul>
+              <div class="ai-viz" aria-hidden="true">
+                <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+                <span class="node n4"></span><span class="node n5"></span>
+                <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+                  <path d="M20 50 L80 20 L140 50 L180 30 M80 20 L80 80 L140 50 M20 50 L80 80" />
+                </svg>
               </div>
-              <div class="orbit-card">
-                <div class="orbit-card-top">
-                  <span class="orbit-badge">Current</span>
-                  <h3>Full Stack Developer</h3>
-                  <p class="orbit-place">Rawalpindi, Pakistan</p>
+            </article>
+
+            <article class="bento-card" data-reveal data-spotlight style="--d: 1">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-window-stack"></i></span>
+                <h3>Frontend</h3>
+              </div>
+              <ul class="chips">
+                <li><i class="devicon-react-original colored"></i>React</li>
+                <li><i class="devicon-typescript-plain colored"></i>TypeScript</li>
+                <li><i class="devicon-javascript-plain colored"></i>JavaScript</li>
+                <li><i class="devicon-redux-original colored"></i>Redux Toolkit</li>
+                <li><i class="devicon-tailwindcss-plain colored"></i>Tailwind</li>
+              </ul>
+            </article>
+
+            <article class="bento-card" data-reveal data-spotlight style="--d: 2">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-hdd-network"></i></span>
+                <h3>Backend</h3>
+              </div>
+              <ul class="chips">
+                <li><i class="devicon-nodejs-plain colored"></i>Node.js</li>
+                <li><i class="devicon-nestjs-plain colored"></i>NestJS</li>
+                <li><i class="devicon-express-original"></i>Express</li>
+                <li><i class="bi bi-braces"></i>AdonisJS</li>
+                <li><i class="devicon-socketio-original"></i>Socket.io</li>
+              </ul>
+            </article>
+
+            <article class="bento-card" data-reveal data-spotlight style="--d: 3">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-database"></i></span>
+                <h3>Data</h3>
+              </div>
+              <ul class="chips">
+                <li><i class="devicon-mongodb-plain colored"></i>MongoDB</li>
+                <li><i class="devicon-mysql-plain colored"></i>MySQL</li>
+                <li><i class="devicon-firebase-plain colored"></i>Firebase</li>
+              </ul>
+            </article>
+
+            <article class="bento-card" data-reveal data-spotlight style="--d: 4">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-hexagon"></i></span>
+                <h3>Web3</h3>
+              </div>
+              <ul class="chips">
+                <li><i class="bi bi-currency-exchange"></i>Ethereum</li>
+                <li><i class="bi bi-file-earmark-code"></i>Smart Contracts</li>
+                <li><i class="bi bi-wallet2"></i>MetaMask</li>
+                <li><i class="bi bi-gem"></i>NFTs</li>
+              </ul>
+            </article>
+
+            <article class="bento-card" data-reveal data-spotlight style="--d: 5">
+              <div class="bento-head">
+                <span class="bento-icon"><i class="bi bi-shield-check"></i></span>
+                <h3>Quality &amp; Tooling</h3>
+              </div>
+              <ul class="chips">
+                <li><i class="devicon-jest-plain colored"></i>Jest</li>
+                <li><i class="devicon-git-plain colored"></i>Git</li>
+                <li><i class="bi bi-credit-card"></i>Stripe</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section id="experience" class="section section-alt">
+        <div class="container">
+          <header class="sec-head">
+            <span class="sec-index" data-reveal>02 — Experience</span>
+            <h2 data-split>Roles, systems &amp; products I’ve shaped</h2>
+            <p data-reveal>From backend foundations to full-stack ownership and AI-powered products.</p>
+          </header>
+
+          <div class="timeline">
+            <div class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></div>
+
+            <article class="t-item is-current">
+              <div class="t-node" aria-hidden="true"><span></span></div>
+              <div class="t-date" data-reveal>
+                <span class="t-year">2025</span>
+                <span class="t-sub">— Present</span>
+              </div>
+              <div class="t-card" data-reveal data-spotlight>
+                <div class="t-card-head">
+                  <div>
+                    <span class="badge-live"><span class="live-dot"></span>Current</span>
+                    <h3>Full Stack Developer</h3>
+                    <p class="t-place"><i class="bi bi-geo-alt"></i> Islamabad, Pakistan</p>
+                  </div>
+                  <span class="t-ghost" aria-hidden="true">03</span>
                 </div>
-                <ul class="orbit-points">
+                <ul class="t-points">
+                  <li>AI-powered conversational workflows using LLMs, agents, and retrieval-augmented generation.</li>
+                  <li>Multi-tenant, subscription apps with payments and OpenAI-powered automation.</li>
                   <li>Real-time monitoring, logging, and performance tracking with strong security controls.</li>
                   <li>Scalable systems using modular microservices or efficient monoliths based on scope.</li>
                   <li>Fault-tolerant infrastructures with caching, load balancing, and clean data flow.</li>
                   <li>Automated airdrop systems for tokens and NFTs via smart contracts.</li>
                   <li>Live updates, notifications, and chat through WebSocket communication.</li>
-                  <li>Multi-tenant, subscription apps with payments and OpenAI-powered automation.</li>
+                  <li>End-to-end features spanning responsive React interfaces, backend APIs, and database integrations.</li>
                 </ul>
+                <div class="t-tags">
+                  <span>LLMs</span><span>RAG</span><span>Microservices</span><span>WebSockets</span><span>Smart Contracts</span>
+                </div>
               </div>
             </article>
 
-            <article class="orbit-node" data-aos="fade-up" data-aos-delay="120">
-              <div class="orbit-year">
-                <span class="orbit-year-range">2023</span>
-                <span class="orbit-year-sub">2025</span>
+            <article class="t-item">
+              <div class="t-node" aria-hidden="true"><span></span></div>
+              <div class="t-date" data-reveal>
+                <span class="t-year">2023</span>
+                <span class="t-sub">— 2025</span>
               </div>
-              <div class="orbit-rail" aria-hidden="true">
-                <span class="orbit-dot"></span>
-              </div>
-              <div class="orbit-card">
-                <div class="orbit-card-top">
-                  <h3>React Developer</h3>
-                  <p class="orbit-place">Rawalpindi, Pakistan</p>
+              <div class="t-card" data-reveal data-spotlight>
+                <div class="t-card-head">
+                  <div>
+                    <h3>React Developer</h3>
+                    <p class="t-place"><i class="bi bi-geo-alt"></i> Islamabad, Pakistan</p>
+                  </div>
+                  <span class="t-ghost" aria-hidden="true">02</span>
                 </div>
-                <ul class="orbit-points">
+                <ul class="t-points">
                   <li>High-performance APIs with caching, validation, and secure response handling.</li>
                   <li>Realtime chat, alerts, and dashboards with Socket.io.</li>
                   <li>MetaMask wallet auth, contract deployment, and NFT minting on Ethereum.</li>
                   <li>Reusable React modules, Redux Toolkit state, and Axios interceptors.</li>
                   <li>Responsive Tailwind UIs with lazy loading and code splitting.</li>
+                  <li>Integrated API-driven screens with clear loading, error, and success states.</li>
+                  <li>Built reusable forms, dashboards, and interactive user flows for complex product features.</li>
                 </ul>
+                <div class="t-tags">
+                  <span>React</span><span>Redux Toolkit</span><span>Socket.io</span><span>Tailwind</span><span>Ethereum</span>
+                </div>
               </div>
             </article>
 
-            <article class="orbit-node" data-aos="fade-up" data-aos-delay="160">
-              <div class="orbit-year">
-                <span class="orbit-year-range">2022</span>
-                <span class="orbit-year-sub">2023</span>
+            <article class="t-item">
+              <div class="t-node" aria-hidden="true"><span></span></div>
+              <div class="t-date" data-reveal>
+                <span class="t-year">2022</span>
+                <span class="t-sub">— 2023</span>
               </div>
-              <div class="orbit-rail" aria-hidden="true">
-                <span class="orbit-dot"></span>
-              </div>
-              <div class="orbit-card">
-                <div class="orbit-card-top">
-                  <h3>Backend Developer</h3>
-                  <p class="orbit-place">Rawalpindi, Pakistan</p>
+              <div class="t-card" data-reveal data-spotlight>
+                <div class="t-card-head">
+                  <div>
+                    <h3>Backend Developer</h3>
+                    <p class="t-place"><i class="bi bi-geo-alt"></i> Islamabad, Pakistan</p>
+                  </div>
+                  <span class="t-ghost" aria-hidden="true">01</span>
                 </div>
-                <ul class="orbit-points">
+                <ul class="t-points">
                   <li>Designed and optimized RESTful APIs for reliability and clean data exchange.</li>
                   <li>Caching, JWT security, rate limiting, and input sanitization.</li>
                   <li>Scalable data models for complex relationships and large datasets.</li>
                   <li>Integrations across Firebase, Google, Meta, Stripe, Mercado Pago, and Web3.</li>
                   <li>Realtime chats, notifications, and dashboard synchronization.</li>
+                  <li>Implemented authentication, authorization, and role-based access for application APIs.</li>
+                  <li>Added reliable error handling and safeguards for external service integrations.</li>
                 </ul>
-              </div>
-            </article>
-
-            <article class="orbit-node" data-aos="fade-up" data-aos-delay="200">
-              <div class="orbit-year">
-                <span class="orbit-year-range">2021</span>
-                <span class="orbit-year-sub">Present</span>
-              </div>
-              <div class="orbit-rail" aria-hidden="true">
-                <span class="orbit-dot"></span>
-              </div>
-              <div class="orbit-card">
-                <div class="orbit-card-top">
-                  <h3>Freelance Developer</h3>
-                  <p class="orbit-place">Remote</p>
+                <div class="t-tags">
+                  <span>REST APIs</span><span>JWT</span><span>Stripe</span><span>Firebase</span><span>RBAC</span>
                 </div>
-                <ul class="orbit-points">
-                  <li>AI conversational features with the ChatGPT API.</li>
-                  <li>Automation scripts for structured data extraction.</li>
-                  <li>Full-featured e-commerce with listings, cart, and checkout.</li>
-                  <li>Course platforms with enrollments and progress tracking.</li>
-                </ul>
               </div>
             </article>
           </div>
         </div>
       </section>
-      <!-- /Experience Section -->
 
-      <!-- Portfolio Section -->
-      <section id="portfolio" class="portfolio section light-background section-animate" data-aos="fade-up">
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Portfolio</h2>
-          <p>
-            I have worked on numerous projects, ranging from full-stack web
-            applications to blockchain-based decentralized apps (dApps). Few of
-            them are listed below. These projects reflect my expertise in web
-            development
+      <!-- ============ CASE STUDIES ============ -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <header class="sec-head">
+            <span class="sec-index" data-reveal>03 — Case Studies</span>
+            <h2 data-split>Challenges solved, products delivered</h2>
+            <p data-reveal>
+              A selection of the challenges I have worked on and the solutions I
+              helped deliver. Client names, product names, visuals, and links are
+              intentionally omitted.
+            </p>
+          </header>
+
+          <div class="filters" role="group" aria-label="Filter case studies by technology" data-reveal>
+            <button type="button" class="filter is-active" data-filter="all">All <sup>9</sup></button>
+            <button type="button" class="filter" data-filter="react">React</button>
+            <button type="button" class="filter" data-filter="node">Node.js / Express</button>
+            <button type="button" class="filter" data-filter="web3">Web3</button>
+            <button type="button" class="filter" data-filter="mongodb">MongoDB</button>
+            <button type="button" class="filter" data-filter="mysql">MySQL</button>
+          </div>
+
+          <div class="cases">
+            <article class="case" data-tags="react" data-tilt data-reveal style="--d: 0">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">01</span>
+                  <span class="case-type"><i class="bi bi-mortarboard"></i>Education platform</span>
+                </div>
+                <h3>Connecting learners with opportunities</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Make research placements, internships, and funded opportunities easier to discover.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Built responsive discovery experiences and clear application journeys with reusable interface patterns.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Redux</span><span>Tailwind CSS</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="react web3 node mysql" data-tilt data-reveal style="--d: 1">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">02</span>
+                  <span class="case-type"><i class="bi bi-gem"></i>Digital collectibles</span>
+                </div>
+                <h3>A multi-network collectibles marketplace</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Bring collectibles, marketplace activity, and event discovery together across blockchain networks.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Developed marketplace experiences for browsing and trading digital collectibles, with supporting full-stack features.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Web3</span><span>Node.js</span><span>MySQL</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="node mongodb web3" data-tilt data-reveal style="--d: 2">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">03</span>
+                  <span class="case-type"><i class="bi bi-wallet2"></i>Digital asset wallet</span>
+                </div>
+                <h3>A clearer view of digital assets</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Give users a consistent way to review balances, tokens, collectibles, and transaction activity.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Built and maintained wallet services, asset retrieval, transaction history, and swap integrations.</dd>
+                </dl>
+                <div class="case-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Web3</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="react node mongodb web3" data-tilt data-reveal style="--d: 0">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">04</span>
+                  <span class="case-type"><i class="bi bi-trophy"></i>Engagement &amp; rewards</span>
+                </div>
+                <h3>Campaigns that reward participation</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Support campaigns with varied tasks and transparent reward mechanics.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Developed campaign browsing and participation flows, connecting user-facing features with backend services.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>Web3</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="react node mongodb web3" data-tilt data-reveal style="--d: 1">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">05</span>
+                  <span class="case-type"><i class="bi bi-cloud"></i>Developer platform</span>
+                </div>
+                <h3>Web3 capabilities as a service</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Provide teams with dependable blockchain APIs and the controls needed to operate them.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Built subscription, analytics, rate-limit, and multi-tenant access features for a full-stack SaaS platform.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>Web3</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="node mysql" data-tilt data-reveal style="--d: 2">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">06</span>
+                  <span class="case-type"><i class="bi bi-controller"></i>Interactive experience</span>
+                </div>
+                <h3>A game built around digital collectibles</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Combine collectible trading with an engaging game loop and digital rewards.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Delivered backend features and integrations supporting player activity, inventory, and reward flows.</dd>
+                </dl>
+                <div class="case-tags"><span>Node.js</span><span>AdonisJS</span><span>MySQL</span><span>Firebase</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="react" data-tilt data-reveal style="--d: 0">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">07</span>
+                  <span class="case-type"><i class="bi bi-sliders"></i>Content operations</span>
+                </div>
+                <h3>A control center for a digital product</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Give administrators one place to manage users, community features, content, and activity.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Built a responsive administration interface for managing product content and reviewing operational activity.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Hooks</span><span>Dashboard UX</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="node mysql web3" data-tilt data-reveal style="--d: 1">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">08</span>
+                  <span class="case-type"><i class="bi bi-wallet2"></i>Digital asset wallet</span>
+                </div>
+                <h3>Wallet features beyond the basics</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Extend a wallet with asset transfers, swaps, governance, and engagement features.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Integrated asset services and supported wallet workflows across on-chain and application features.</dd>
+                </dl>
+                <div class="case-tags"><span>Node.js</span><span>Express</span><span>MySQL</span><span>Web3</span></div>
+              </div>
+            </article>
+
+            <article class="case" data-tags="react node mongodb web3" data-tilt data-reveal style="--d: 2">
+              <div class="case-inner">
+                <div class="case-top">
+                  <span class="case-num">09</span>
+                  <span class="case-type"><i class="bi bi-qr-code-scan"></i>Product verification</span>
+                </div>
+                <h3>Verifying products from scan to source</h3>
+                <dl class="case-body">
+                  <dt>Challenge</dt>
+                  <dd>Help customers check product authenticity while giving brands a digital verification trail.</dd>
+                  <dt>Contribution</dt>
+                  <dd>Built QR-based product lookup experiences backed by blockchain-enabled verification services.</dd>
+                </dl>
+                <div class="case-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>Web3</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CERTIFICATES ============ -->
+      <section id="certificates" class="section section-alt">
+        <div class="container">
+          <header class="sec-head">
+            <span class="sec-index" data-reveal>04 — Certificates</span>
+            <h2 data-split>Always learning, always levelling up</h2>
+            <p data-reveal>Professional certifications and achievements. Tap a certificate to preview it.</p>
+          </header>
+
+          <div class="certs">
+            <article class="cert" data-reveal data-spotlight style="--d: 0">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/system-design.jpg" data-caption="Front-end System Design — Namaste Dev">
+                <img src="assets/img/certificates/system-design.jpg" alt="Front-end System Design certificate" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Namaste Dev</span><time>Sep 2025</time></div>
+                <h3>Front-end System Design</h3>
+                <p>Covered principles of Low-Level and High-Level Design, Microfrontend architecture, Accessibility, Security, Performance Optimization, Testing Strategies, and Service Worker integration for building scalable, efficient, and resilient applications.</p>
+                <div class="case-tags"><span>System Design</span><span>Performance</span><span>Security</span><span>Microfrontend</span></div>
+                <a href="https://drive.google.com/file/d/1NFsNZQDkQ1y-6jxM2GbvEZNixErZEa6V/view" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+
+            <article class="cert" data-reveal data-spotlight style="--d: 1">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/react.jpg" data-caption="React JS Course — Udemy">
+                <img src="assets/img/certificates/react.jpg" alt="React JS Course certificate" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Udemy</span><time>Jun 2023</time></div>
+                <h3>React JS Course</h3>
+                <p>Comprehensive training in React.js, focusing on component architecture, hooks, state management, routing, performance optimization, and testing to build modern, scalable web interfaces.</p>
+                <div class="case-tags"><span>React JS</span><span>Redux Toolkit</span><span>Hooks</span><span>Components</span><span>Optimization</span></div>
+                <a href="https://www.udemy.com/certificate/UC-e1f69cab-ffd5-457b-af9e-e097755fed1d/" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+
+            <article class="cert" data-reveal data-spotlight style="--d: 2">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/mongo.jpg" data-caption="MongoDB — The Complete Developer Guide — Udemy">
+                <img src="assets/img/certificates/mongo.jpg" alt="MongoDB certificate" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Udemy</span><time>Jul 2023</time></div>
+                <h3>MongoDB — The Complete Developer Guide</h3>
+                <p>In-depth exploration of NoSQL database architecture, data modeling, aggregation pipelines, indexing, performance tuning, and scalable schema design for building high-performance backend systems.</p>
+                <div class="case-tags"><span>MongoDB</span><span>Query Optimization</span><span>Database</span><span>Security</span><span>Data Modeling</span></div>
+                <a href="https://www.udemy.com/certificate/UC-dda6efe4-26d2-416f-be2e-2e27f30930b9/" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+
+            <article class="cert" data-reveal data-spotlight style="--d: 0">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/MERN.jpg" data-caption="MERN Stack Developer — Pakistan Freelancing Training Program">
+                <img src="assets/img/certificates/MERN.jpg" alt="MERN Stack certificate" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Pakistan Freelancing Training Program</span><time>Dec 2021</time></div>
+                <h3>MERN Stack Developer Certificate</h3>
+                <p>Comprehensive training in MongoDB, Express.js, React.js, and Node.js, covering end-to-end web application development, RESTful API design, state management, authentication, and deployment of scalable, full-stack solutions.</p>
+                <div class="case-tags"><span>MongoDB</span><span>MERN Stack</span><span>Node.js</span><span>Express.js</span><span>React.js</span></div>
+                <a href="https://drive.google.com/file/d/110i8icIG6z5NsrGX0uit8NlH5WeN7Wi2/view" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+
+            <article class="cert" data-reveal data-spotlight style="--d: 1">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/git.jpg" data-caption="Git Version Control — Udemy">
+                <img src="assets/img/certificates/git.jpg" alt="Git certificate" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Udemy</span><time>Aug 2021</time></div>
+                <h3>Git Version Control Certificate</h3>
+                <p>Mastered branching strategies, merge conflict resolution, collaborative workflows, and best practices for maintaining clean, trackable codebases using Git and GitHub in professional development environments.</p>
+                <div class="case-tags"><span>Version Control</span><span>Bitbucket</span><span>Code Management</span><span>Source Tree</span><span>Git Commands</span></div>
+                <a href="https://www.udemy.com/certificate/UC-d5c5e9f4-2a1b-4f68-80bd-c7973acf5372/" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+
+            <article class="cert" data-reveal data-spotlight style="--d: 2">
+              <button type="button" class="cert-media" data-lightbox="assets/img/certificates/certificate.jpg" data-caption="Certificate of Appreciation — Employer recognition">
+                <img src="assets/img/certificates/certificate.jpg" alt="Certificate of Appreciation" width="1200" height="849" loading="lazy" decoding="async" />
+                <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+              </button>
+              <div class="cert-body">
+                <div class="cert-meta"><span><i class="bi bi-building"></i>Employer recognition</span><time>Aug 2022</time></div>
+                <h3>Certificate of Appreciation</h3>
+                <p>Recognized for contributions to a multi-network digital collectibles marketplace.</p>
+                <div class="case-tags"><span>MERN Stack</span><span>Web3</span><span>Firebase</span><span>Adonis.js</span><span>NFT Marketplace</span></div>
+                <a href="https://drive.google.com/file/d/1UbcCPVW4FDGbnxUClUprLFcUEaZI_cf7/view" target="_blank" rel="noopener noreferrer" class="link-arrow">View certificate <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section contact">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="container contact-inner">
+          <span class="sec-index" data-reveal>05 — Contact</span>
+          <h2 class="contact-title" data-split>Have an idea? <span class="gradient-text">Let’s build it.</span></h2>
+          <p data-reveal>
+            Web apps, AI automations, or Web3 products — I’m happy to talk through
+            what you’re building and how I can help.
           </p>
-        </div>
-        <!-- End Section Title -->
-
-        <div class="container">
-          <div class="portfolio-grid">
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/joboard.jpg" alt="Ex Sports NFT Marketplace" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Joboard : Research and Innovation Foundation (Cyprus)</h3>
-                <p class="portfolio-description">
-                 Research and Innovation Foundation (Cyprus) – Government-backed platform supporting research, innovation projects,
-and internship opportunities connecting students with funded RnD programs and industry partners.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Redux</span>
-                  <span class="card-tag">Tailwind</span>
-                </div>
-                <a href="https://internships.research.org.cy/" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/exs.png" alt="Ex Sports NFT Marketplace" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Ex Sports</h3>
-                <p class="portfolio-description">
-                  A blockchain-based NFT marketplace supporting Ethereum, Binance, and Polygon Chains. Enables users to buy/sell NFTs, view gaming events, and engage in digital collectibles.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">AdonisJs</span>
-                  <span class="card-tag">MySQL</span>
-                </div>
-                <a href="https://marketplace.ex-sports.io/" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/outlaw.webp" alt="Outlaw Digital Wallet" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Outlaw Digital Wallet</h3>
-                <p class="portfolio-description">
-                  Responsible for developing and maintaining the wallet service module, integrating Moralis for digital asset retrieval and implementing wallet functionalities including transaction history, token holdings, NFT listings, and token swap operations via the 1inch API.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">Moralis</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">Express</span>
-                  <span class="card-tag">MongoDB</span>
-                </div>
-                <a href="https://play.google.com/store/apps/details?id=com.outlawgame.android" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="300">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/reward.png" alt="Reward Marketplace" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Reward Marketplace</h3>
-                <p class="portfolio-description">
-                  A decentralized engagement platform where companies launch on-chain/off-chain task-based campaigns. Users earn rewards via lucky draws or first-come-first-serve mechanics.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">ExpressJS</span>
-                  <span class="card-tag">MongoDB</span>
-                </div>
-                <a href="https://loyalty-marketplace.dev.mwancloud.com/campaigns/marketplace" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="400">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/chains-pilot.png" alt="Chains Pilot" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Chains Pilot</h3>
-                <p class="portfolio-description">
-                  Developed a SaaS platform for seamless Web3 integration via secure APIs, supporting subscriptions, analytics, rate limiting, and multi-tenant role-based access with a MERN stack architecture.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">ExpressJS</span>
-                  <span class="card-tag">MongoDB</span>
-                </div>
-                <a href="https://mwanchain-frontend.dev.mwancloud.com/login" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="500">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/alhejin.png" alt="Al-Hejin Camel Marketplace" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Al-Hejin Camel Marketplace</h3>
-                <p class="portfolio-description">
-                  Web3 gaming platform for trading virtual camels and participating in immersive gameplay to earn digital rewards.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">NodeJS</span>
-                  <span class="card-tag">AdonisJs</span>
-                  <span class="card-tag">MySQL</span>
-                  <span class="card-tag">Firebase</span>
-                </div>
-                <a href="https://play.google.com/store/apps/details?id=io.exs.android" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="600">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/outlaw-cms.png" alt="Outlaw CMS" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-lock-fill"></i>
-                      <span>Confidential</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-shield-lock-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Outlaw CMS</h3>
-                <p class="portfolio-description">
-                  Handle content of digital wallet Applications on Android and IOS. It includes user management, Notifications, Community Forum section, Voting, Token Airdrop, games management and all stats on dashboard.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Hooks</span>
-                </div>
-                <a href="#" target="_blank" class="portfolio-btn btn-outline disabled">
-                  <span>Confidential</span>
-                  <i class="bi bi-lock-fill"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="700">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/coinguard.png" alt="Coin Guard Wallet" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Coin Guard Wallet</h3>
-                <p class="portfolio-description">
-                  A Web3-based decentralized wallet application enabling users to manage digital assets such as tokens, NFTs, balances, and transaction histories. Integrated functionalities include token swaps, wallet-to-wallet transfers, and off-chain modules like governance, airdrops, and gamified gold raffles.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">Moralis</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">ExpressJS</span>
-                  <span class="card-tag">MySQL</span>
-                </div>
-                <a href="https://www.coinguardwallet.com/" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="portfolio-card" data-aos="fade-up" data-aos-delay="800">
-              <div class="portfolio-image-wrapper">
-                <div class="portfolio-image">
-                  <img src="assets/img/portfolio/scan.png" alt="Scan & Trace" loading="lazy" decoding="async">
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-overlay-content">
-                      <i class="bi bi-eye-fill"></i>
-                      <span>View Project</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-badge">
-                  <i class="bi bi-star-fill"></i>
-                </div>
-              </div>
-              <div class="portfolio-content">
-                <h3 class="portfolio-title">Scan & Trace</h3>
-                <p class="portfolio-description">
-                  Blockchain-powered product authentication platform that allows brands to secure their supply chains and enables customers to verify product legitimacy via QR scanning.
-                </p>
-                <div class="portfolio-tags">
-                  <span class="card-tag">ReactJS</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">ExpressJS</span>
-                  <span class="card-tag">MongoDB</span>
-                </div>
-                <a href="https://scantrace.dev.mwancloud.com/product/getProduct/scan/67ac3bc2456c8aa2857f5de6" target="_blank" class="portfolio-btn btn-outline">
-                  <span>Visit Project</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
+          <div class="contact-actions" data-reveal>
+            <a
+              href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27d%20like%20to%20connect%20with%20you."
+              class="btn btn-glow btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+            >
+              <i class="bi bi-whatsapp"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <a href="https://www.linkedin.com/in/abdul-sammad-farooq/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener noreferrer" data-magnetic>
+              <i class="bi bi-linkedin"></i>
+              <span>Connect on LinkedIn</span>
+            </a>
           </div>
         </div>
       </section>
+    </main>
 
-      <!-- Services Section removed from the public portfolio flow.
-      <section id="services" class="services section section-animate" data-aos="fade-up">
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Services</h2>
-          <p>Comprehensive solutions to transform your digital presence</p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span data-year>2026</span> Abdul Sammad. Crafted with care.</span>
+        <div class="footer-links">
+          <a href="https://github.com/AbdulSammadFarooq" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/abdul-sammad-farooq/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://wa.me/923485105730" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
         </div>
-        <div class="container">
-          <div class="services-grid">
-            <article class="service-card" data-aos="fade-up" data-aos-delay="80">
-              <span class="service-index" aria-hidden="true">01</span>
-              <div class="service-icon"><i class="bi bi-briefcase"></i></div>
-              <h3 class="service-title">Custom Web Apps</h3>
-              <p class="service-description">
-                Responsive, high-performance web applications tailored to business needs, with a focus on scalability, security, and seamless user experience.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Custom%20Web%20Apps." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
+      </div>
+    </footer>
 
-            <article class="service-card" data-aos="fade-up" data-aos-delay="110">
-              <span class="service-index" aria-hidden="true">02</span>
-              <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
-              <h3 class="service-title">Artificial Intelligence</h3>
-              <p class="service-description">
-                AI-driven solutions including NLP and predictive analytics, with seamless API integrations and custom model training to enhance automation and decision-making.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20AI%20solutions." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="140">
-              <span class="service-index" aria-hidden="true">03</span>
-              <div class="service-icon"><i class="bi bi-bag-check"></i></div>
-              <h3 class="service-title">E-Commerce Sites</h3>
-              <p class="service-description">
-                Custom e-commerce platforms with product catalogs, secure checkout, inventory management, and analytics, optimized for seamless shopping across devices.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20E-Commerce." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="170">
-              <span class="service-index" aria-hidden="true">04</span>
-              <div class="service-icon"><i class="bi bi-credit-card"></i></div>
-              <h3 class="service-title">Payment Gateway Integration</h3>
-              <p class="service-description">
-                Secure payment gateway integrations supporting multiple currencies and methods, ensuring fast, reliable online transactions.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Payment%20Gateway%20Integration." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="200">
-              <span class="service-index" aria-hidden="true">05</span>
-              <div class="service-icon"><i class="bi bi-cloud"></i></div>
-              <h3 class="service-title">Software as a Service</h3>
-              <p class="service-description">
-                Scalable SaaS applications with secure multi-tenant architecture, subscription management, and cloud deployment for long-term growth.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20SaaS%20development." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="230">
-              <span class="service-index" aria-hidden="true">06</span>
-              <div class="service-icon"><i class="bi bi-boxes"></i></div>
-              <h3 class="service-title">Web3 APIs</h3>
-              <p class="service-description">
-                Custom and third-party Web3 API integrations for NFTs, DeFi, and blockchain data — enabling secure interaction with smart contracts.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Web3%20APIs." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="260">
-              <span class="service-index" aria-hidden="true">07</span>
-              <div class="service-icon"><i class="bi bi-diagram-3"></i></div>
-              <h3 class="service-title">API Development</h3>
-              <p class="service-description">
-                Secure and scalable backend APIs with Node.js, Express.js, and AdonisJS — supporting REST and GraphQL for reliable data exchange.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20API%20Development." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="290">
-              <span class="service-index" aria-hidden="true">08</span>
-              <div class="service-icon"><i class="bi bi-layers"></i></div>
-              <h3 class="service-title">Full Stack Development</h3>
-              <p class="service-description">
-                End-to-end MERN development from intuitive UI/UX to robust backend infrastructure — production-ready web applications.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Full%20Stack%20Development." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="320">
-              <span class="service-index" aria-hidden="true">09</span>
-              <div class="service-icon"><i class="bi bi-speedometer2"></i></div>
-              <h3 class="service-title">Custom Management Systems</h3>
-              <p class="service-description">
-                Tailored systems to streamline operations, boost productivity, reduce errors, and deliver real-time insights through reporting.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Custom%20Management%20Systems." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-
-            <article class="service-card" data-aos="fade-up" data-aos-delay="350">
-              <span class="service-index" aria-hidden="true">10</span>
-              <div class="service-icon"><i class="bi bi-search"></i></div>
-              <h3 class="service-title">Web Scrapers</h3>
-              <p class="service-description">
-                Efficient scraping tools to extract, process, and structure large volumes of data with accuracy and compliance for analytics or research.
-              </p>
-              <a href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27m%20interested%20in%20Web%20Scrapers." target="_blank" rel="noopener" class="service-cta btn-outline">
-                <span>Let's talk</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-      -->
-
-      <!-- Certificates Section -->
-
-      <section id="certificates" class="certificates section light-background section-animate" data-aos="fade-up">
-        <div class="container">
-          <div class="section-title" data-aos="fade-up">
-            <h2>Certificates</h2>
-            <p>Professional certifications and achievements</p>
-          </div>
-          <div class="certificates-grid">
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/system-design.png" alt="Front-end System Design Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">Front-end System Design</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Sep 2025
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> Namaste Dev
-                </p>
-                <p class="certificate-description">
-                  Covered principles of Low-Level and High-Level Design, Microfrontend architecture, Accessibility, Security, Performance Optimization, Testing Strategies, and Service Worker integration for building scalable, efficient, and resilient applications.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">System Design</span>
-                  <span class="card-tag">Performance</span>
-                  <span class="card-tag">Security</span>
-                  <span class="card-tag">Microfrontend</span>
-                </div>
-                <a href="https://drive.google.com/file/d/1NFsNZQDkQ1y-6jxM2GbvEZNixErZEa6V/view" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="200">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/react.jpg" alt="React JS Course Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">React JS Course</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Jun 2023
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> Udemy
-                </p>
-                <p class="certificate-description">
-                  Comprehensive training in React.js, focusing on component architecture, hooks, state management, routing, performance optimization, and testing to build modern, scalable web interfaces.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">React JS</span>
-                  <span class="card-tag">Redux Toolkit</span>
-                  <span class="card-tag">Hooks</span>
-                  <span class="card-tag">Components</span>
-                  <span class="card-tag">Optimization</span>
-                </div>
-                <a href="https://www.udemy.com/certificate/UC-e1f69cab-ffd5-457b-af9e-e097755fed1d/" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="300">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/mongo.jpg" alt="MongoDB Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">MongoDB - The Complete Developer Guide</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Jul 2023
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> Udemy
-                </p>
-                <p class="certificate-description">
-                  In-depth exploration of NoSQL database architecture, data modeling, aggregation pipelines, indexing, performance tuning, and scalable schema design for building high-performance backend systems.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">MongoDB</span>
-                  <span class="card-tag">Query Optimization</span>
-                  <span class="card-tag">Database</span>
-                  <span class="card-tag">Security</span>
-                  <span class="card-tag">Data Modeling</span>
-                </div>
-                <a href="https://www.udemy.com/certificate/UC-dda6efe4-26d2-416f-be2e-2e27f30930b9/" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="400">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/MERN.png" alt="MERN Stack Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">MERN Stack Developer Certificate</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Dec 2021
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> Pakistan Freelancing Training Program
-                </p>
-                <p class="certificate-description">
-                  Comprehensive training in MongoDB, Express.js, React.js, and Node.js, covering end-to-end web application development, RESTful API design, state management, authentication, and deployment of scalable, full-stack solutions.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">MongoDB</span>
-                  <span class="card-tag">MERN Stack</span>
-                  <span class="card-tag">Node.js</span>
-                  <span class="card-tag">Express.js</span>
-                  <span class="card-tag">React.js</span>
-                </div>
-                <a href="https://drive.google.com/file/d/110i8icIG6z5NsrGX0uit8NlH5WeN7Wi2/view" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="500">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/git.jpg" alt="Git Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">Git Version Control Certificate</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Aug 2021
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> Udemy
-                </p>
-                <p class="certificate-description">
-                  Mastered branching strategies, merge conflict resolution, collaborative workflows, and best practices for maintaining clean, trackable codebases using Git and GitHub in professional development environments.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">Version Control</span>
-                  <span class="card-tag">Bitbucket</span>
-                  <span class="card-tag">Code Management</span>
-                  <span class="card-tag">Source Tree</span>
-                  <span class="card-tag">Git Commands</span>
-                </div>
-                <a href="https://www.udemy.com/certificate/UC-d5c5e9f4-2a1b-4f68-80bd-c7973acf5372/" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="certificate-card" data-aos="fade-up" data-aos-delay="600">
-              <div class="certificate-image-wrapper">
-                <div class="certificate-image">
-                  <img src="assets/img/certificates/certificate.jpg" alt="Appreciation Certificate" loading="lazy" decoding="async">
-                  <div class="certificate-overlay">
-                    <i class="bi bi-eye-fill"></i>
-                  </div>
-                </div>
-                <div class="certificate-badge-icon">
-                  <i class="bi bi-award-fill"></i>
-                </div>
-              </div>
-              <div class="certificate-content">
-                <div class="certificate-header">
-                  <h3 class="certificate-title">Certificate of Appreciation</h3>
-                  <span class="certificate-date">
-                    <i class="bi bi-calendar3"></i> Aug 2022
-                  </span>
-                </div>
-                <p class="certificate-issuer">
-                  <i class="bi bi-building"></i> MWAN MOBILE LTD.
-                </p>
-                <p class="certificate-description">
-                  Deliver Ex Sports project, enable user to buy and sell NFTs on different blockchain networks.
-                </p>
-                <div class="certificate-tags">
-                  <span class="card-tag">MERN Stack</span>
-                  <span class="card-tag">Web3</span>
-                  <span class="card-tag">Firebase</span>
-                  <span class="card-tag">Adonis.js</span>
-                  <span class="card-tag">NFT Marketplace</span>
-                </div>
-                <a href="https://drive.google.com/file/d/1UbcCPVW4FDGbnxUClUprLFcUEaZI_cf7/view" target="_blank" class="view-btn btn-outline">
-                  <span>View Certificate</span>
-                  <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    <!-- WhatsApp Chat -->
-    <a
-      href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27d%20like%20to%20connect%20with%20you."
-      class="whatsapp-float d-flex align-items-center justify-content-center"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp with Abdul Sammad"
-      title="Chat on WhatsApp"
-    >
-      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    <!-- Back to top with progress ring -->
+    <a href="#hero" class="to-top" aria-label="Back to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" class="to-top-bg" />
+        <circle cx="24" cy="24" r="21" class="to-top-ring" />
+      </svg>
+      <i class="bi bi-arrow-up"></i>
     </a>
 
-    <!-- Scroll Top -->
-    <a
-      href="#"
-      id="scroll-top"
-      class="scroll-top d-flex align-items-center justify-content-center"
-      ><i class="bi bi-arrow-up-short"></i
-    ></a>
+    <!-- Certificate lightbox -->
+    <dialog class="lightbox" aria-label="Certificate preview">
+      <button type="button" class="lightbox-close" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </dialog>
 
-    <!-- Preloader -->
-    <div id="preloader"></div>
-
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/aos/aos.js"></script>
-    <script src="assets/vendor/typed.js/typed.umd.js"></script>
-
-    <!-- Main JS File -->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js" defer></script>
   </body>
 </html>
