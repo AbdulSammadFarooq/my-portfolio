@@ -1957,6 +1957,286 @@ body.is-loaded .hero-word .char {
   transform: translate(3px, -3px);
 }
 
+/* ---------- YouTube ---------- */
+.yt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.yt-channel,
+.yt-video {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.yt-channel {
+  padding: 1.6rem;
+}
+
+.yt-channel-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.yt-avatar {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--grad);
+}
+
+.yt-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg);
+}
+
+.yt-avatar-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: #ff3b3b;
+  font-size: 0.85rem;
+}
+
+.yt-channel-name {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.yt-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.yt-handle:hover {
+  color: var(--cyan);
+}
+
+.yt-channel-desc {
+  margin: 1.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.yt-facts {
+  list-style: none;
+  margin: 1.3rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.yt-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+}
+
+.yt-facts i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font-size: 0.85rem;
+}
+
+.yt-channel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+}
+
+.yt-channel-actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.yt-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+/* The first (latest) video is featured across the full width. */
+.yt-video:first-child {
+  grid-column: 1 / -1;
+}
+
+.yt-player {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+  cursor: pointer;
+}
+
+.yt-player img,
+.yt-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-player img {
+  object-fit: cover;
+  filter: saturate(0.9) brightness(0.85);
+  transition: transform 0.8s var(--ease-out), filter 0.6s;
+}
+
+.yt-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(7, 7, 13, 0.55));
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.yt-video:hover .yt-player img {
+  transform: scale(1.04);
+  filter: none;
+}
+
+.yt-video:hover .yt-player::after {
+  opacity: 0.5;
+}
+
+.yt-player.is-playing {
+  cursor: default;
+}
+
+.yt-player.is-playing::after {
+  display: none;
+}
+
+.yt-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(10, 10, 18, 0.6);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 2rem;
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-spring), background 0.3s, border-color 0.3s;
+}
+
+.yt-play i {
+  margin-left: 4px;
+}
+
+.yt-video:hover .yt-play,
+.yt-player:focus-visible .yt-play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #ff2d2d;
+  border-color: transparent;
+}
+
+.yt-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 18, 0.7);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.yt-video-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.yt-video-body .yt-lang {
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.yt-video h3 {
+  margin: 0.8rem 0 0.7rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.yt-video-body > p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.1rem;
+}
+
+.yt-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 1.1rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line-strong);
+}
+
+.yt-more p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 /* Lightbox */
 .lightbox {
   width: min(1000px, 92vw);
@@ -2238,6 +2518,7 @@ body.is-loaded .hero-word .char {
   body.nav-open .navmenu li:nth-child(4) a { transition-delay: 0.3s; }
   body.nav-open .navmenu li:nth-child(5) a { transition-delay: 0.35s; }
   body.nav-open .navmenu li:nth-child(6) a { transition-delay: 0.4s; }
+  body.nav-open .navmenu li:nth-child(7) a { transition-delay: 0.45s; }
 
   .navmenu a.active,
   .navmenu a:hover {
@@ -2340,6 +2621,14 @@ body.is-loaded .hero-word .char {
   .t-card {
     margin-left: 2.5rem;
   }
+
+  .yt-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .yt-channel {
+    order: 1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2403,6 +2692,21 @@ body.is-loaded .hero-word .char {
   }
 
   .contact-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .yt-videos {
+    grid-template-columns: 1fr;
+  }
+
+  .yt-play {
+    width: 60px;
+    height: 60px;
+    font-size: 1.7rem;
+  }
+
+  .yt-more .btn {
     width: 100%;
     justify-content: center;
   }

@@ -605,6 +605,48 @@
   }
 
   /* ------------------------------------------------------------------
+     YouTube: lightweight click-to-play
+     The thumbnail is a plain link to YouTube (works without JS). On click
+     we swap in the privacy-enhanced embed, so no YouTube scripts load
+     until the visitor actually asks to watch.
+  ------------------------------------------------------------------ */
+  $$(".yt-player[data-yt-id]").forEach((player) => {
+    const id = player.dataset.ytId;
+    const thumb = $("img", player);
+
+    // Not every upload has a max-resolution thumbnail; fall back gracefully.
+    if (thumb) {
+      thumb.addEventListener(
+        "error",
+        () => {
+          thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        },
+        { once: true }
+      );
+    }
+
+    player.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
+      e.preventDefault();
+      if (player.classList.contains("is-playing")) return;
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = player.dataset.ytTitle || "YouTube video player";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+
+      player.classList.add("is-playing");
+      player.removeAttribute("href");
+      player.setAttribute("role", "presentation");
+      player.removeAttribute("aria-label");
+      player.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+
+  /* ------------------------------------------------------------------
      Footer year
   ------------------------------------------------------------------ */
   const yearEl = $("[data-year]");
