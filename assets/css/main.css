@@ -2095,6 +2095,26 @@ body.is-loaded .hero-word .char {
   grid-column: 1 / -1;
 }
 
+/* A video left alone on the last row spans the width as a side-by-side card. */
+.yt-video:nth-child(even):last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.yt-video:nth-child(even):last-child .yt-player {
+  flex: 0 0 46%;
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.yt-video:nth-child(even):last-child .yt-player img {
+  object-fit: cover;
+}
+
+.yt-video:nth-child(even):last-child h3 {
+  font-size: 1.15rem;
+}
+
 .yt-player {
   position: relative;
   display: block;
@@ -2698,6 +2718,16 @@ body.is-loaded .hero-word .char {
 
   .yt-videos {
     grid-template-columns: 1fr;
+  }
+
+  .yt-video:nth-child(even):last-child {
+    flex-direction: column;
+  }
+
+  .yt-video:nth-child(even):last-child .yt-player {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 
   .yt-play {
