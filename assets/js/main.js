@@ -184,6 +184,72 @@
   }
 
   /* ------------------------------------------------------------------
+     Theme toggle (light / dark)
+     The initial theme is set by an inline script in <head> before paint.
+  ------------------------------------------------------------------ */
+  const root = document.documentElement;
+  const themeToggle = $("[data-theme-toggle]");
+  const themeMeta = $('meta[name="theme-color"]');
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f7f6fc" : "#07070d");
+    if (themeToggle) {
+      const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("title", label);
+    }
+  }
+
+  function savedTheme() {
+    try {
+      const t = localStorage.getItem("theme");
+      return t === "light" || t === "dark" ? t : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme(next);
+        return;
+      }
+
+      // Reveal the new theme as a circle growing out of the toggle button.
+      const r = themeToggle.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        })
+        .catch(() => {});
+    });
+  }
+
+  // Follow the OS setting live, unless the visitor picked a theme themselves.
+  const onSystemChange = (e) => {
+    if (!savedTheme()) applyTheme(e.matches ? "light" : "dark");
+  };
+  if (systemLight.addEventListener) systemLight.addEventListener("change", onSystemChange);
+  else if (systemLight.addListener) systemLight.addListener(onSystemChange);
+
+  /* ------------------------------------------------------------------
      Header: scrolled state, hide on scroll down, nav indicator
   ------------------------------------------------------------------ */
   const header = $("#header");

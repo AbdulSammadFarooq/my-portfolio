@@ -56,7 +56,19 @@
     <link href="assets/css/main.css" rel="stylesheet" />
 
     <link rel="preload" as="image" href="assets/img/react-js.webp" type="image/webp" fetchpriority="high" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      document.documentElement.classList.add("js");
+      // Apply the saved (or system) theme before first paint to avoid a flash.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        if (t === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f7f6fc");
+      })();
+    </script>
   </head>
 
   <body>
@@ -96,6 +108,10 @@
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+            <i class="bi bi-sun" aria-hidden="true"></i>
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
           <a
             href="https://wa.me/923485105730?text=Hi%20Abdul%2C%20I%27d%20like%20to%20connect%20with%20you."
             class="btn btn-glow btn-sm"
@@ -211,7 +227,7 @@
               <!-- Outer orbit: counter-clockwise -->
               <div class="orbit orbit-outer" aria-hidden="true">
                 <span class="orbit-item" style="--n: 0; --ic: #e0234e"><span><i class="devicon-nestjs-plain"></i></span></span>
-                <span class="orbit-item" style="--n: 1; --ic: #ffffff"><span><i class="devicon-express-original"></i></span></span>
+                <span class="orbit-item" style="--n: 1; --ic: var(--text-strong)"><span><i class="devicon-express-original"></i></span></span>
                 <span class="orbit-item" style="--n: 2; --ic: #00a2e0"><span><i class="devicon-mysql-plain"></i></span></span>
                 <span class="orbit-item" style="--n: 3; --ic: #ffca28"><span><i class="devicon-firebase-plain"></i></span></span>
                 <span class="orbit-item" style="--n: 4; --ic: #38bdf8"><span><i class="devicon-tailwindcss-plain"></i></span></span>
@@ -863,6 +879,56 @@
                   <div class="case-tags"><span>DNS</span><span>TCP</span><span>HTTPS</span><span>Browsers</span></div>
                   <a href="https://www.youtube.com/watch?v=LiVFJIFufXA" target="_blank" rel="noopener noreferrer" class="link-arrow">Watch on YouTube <i class="bi bi-arrow-up-right"></i></a>
                 </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Shorts. To add one: copy a .yt-short article and change the video id in all three places. -->
+          <div class="yt-shorts" data-reveal>
+            <div class="yt-shorts-intro">
+              <span class="yt-shorts-label"><i class="bi bi-lightning-charge-fill"></i>Shorts</span>
+              <h3>Big questions, answered in under a minute</h3>
+              <p>Quick, myth-busting takes on tech, privacy and security that everyone is asking about.</p>
+              <a href="https://www.youtube.com/@AbdulSammadTech/shorts" target="_blank" rel="noopener noreferrer" class="link-arrow">See all Shorts <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+
+            <div class="yt-shorts-list">
+              <article class="yt-short">
+                <a
+                  href="https://www.youtube.com/shorts/wNO6r3F7MgU"
+                  class="yt-player yt-player-short"
+                  data-yt-id="wNO6r3F7MgU"
+                  data-yt-title="Is Your Phone Secretly Listening to You?"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play Short: Is Your Phone Secretly Listening to You?"
+                >
+                  <img src="https://i.ytimg.com/vi/wNO6r3F7MgU/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" />
+                  <span class="yt-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                  <span class="yt-short-info">
+                    <span class="yt-short-tag"><i class="bi bi-shield-lock"></i>Privacy</span>
+                    <span class="yt-short-title">Is Your Phone Secretly Listening to You?</span>
+                  </span>
+                </a>
+              </article>
+
+              <article class="yt-short">
+                <a
+                  href="https://www.youtube.com/shorts/hxLqhqHuz0Y"
+                  class="yt-player yt-player-short"
+                  data-yt-id="hxLqhqHuz0Y"
+                  data-yt-title="Did AI Just Break RSA Encryption?"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play Short: Did AI Just Break RSA Encryption?"
+                >
+                  <img src="https://i.ytimg.com/vi/hxLqhqHuz0Y/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" />
+                  <span class="yt-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                  <span class="yt-short-info">
+                    <span class="yt-short-tag"><i class="bi bi-key"></i>Security</span>
+                    <span class="yt-short-title">Did AI Just Break RSA Encryption? Is Your Data Still Safe?</span>
+                  </span>
+                </a>
               </article>
             </div>
           </div>
