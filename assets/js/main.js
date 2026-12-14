@@ -194,7 +194,7 @@
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f7f6fc" : "#07070d");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f8fafc" : "#0a1020");
     if (themeToggle) {
       const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
       themeToggle.setAttribute("aria-label", label);
@@ -492,10 +492,22 @@
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     const heroEl = $("#hero");
-    const colors = ["139,92,246", "34,211,238", "198,244,50"];
+    // Particle colours follow the theme's accent tokens (blue, soft blue, gold).
+    let colors = [];
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      colors = ["--accent-rgb", "--accent2-rgb", "--gold-rgb"].map((v) => cs.getPropertyValue(v).trim().replace(/\s+/g, ""));
+      particles.forEach((p) => (p.c = colors[p.k]));
+    };
     let w = 0, h = 0, dpr = 1, particles = [], running = false, rafId = 0;
     const mouse = { x: -9999, y: -9999 };
     const LINK = 130;
+    readColors();
+    // Re-read accent colours when the light/dark theme switches.
+    new MutationObserver(() => {
+      readColors();
+      if (!running) draw(false);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -511,8 +523,9 @@
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
         r: Math.random() * 1.6 + 0.6,
-        c: colors[Math.random() < 0.08 ? 2 : Math.random() < 0.5 ? 0 : 1],
+        k: Math.random() < 0.06 ? 2 : Math.random() < 0.55 ? 0 : 1,
       }));
+      particles.forEach((p) => (p.c = colors[p.k]));
       if (!running) draw(false);
     }
 
@@ -555,7 +568,7 @@
         const dmy = p.y - mouse.y;
         const dmouse = Math.hypot(dmx, dmy);
         if (dmouse < 200) {
-          ctx.strokeStyle = `rgba(34,211,238,${(1 - dmouse / 200) * 0.45})`;
+          ctx.strokeStyle = `rgba(${colors[1]},${(1 - dmouse / 200) * 0.45})`;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
